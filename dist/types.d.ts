@@ -110,11 +110,24 @@ export interface SegmentCondition {
     value?: string | number | boolean | Array<string | number> | null;
 }
 export type SegmentVisibility = "visible" | "hidden";
+/** Default row sort of a segment; a sort in the request takes precedence. */
+export interface SegmentOrderBy {
+    column: string;
+    /** Defaults to "asc". */
+    direction?: "asc" | "desc";
+}
 export interface Segment {
     id: string;
     slug: string;
     name: string;
     conditions: SegmentCondition[];
+    orderBy?: SegmentOrderBy;
+    /** Columns shown in the table view, in this order. Omit to show all. */
+    columns?: string[];
+    /** Lucide icon name in kebab-case, e.g. "circle-check". */
+    icon?: string;
+    /** Set by the connector on segments defined in code; they are rebuilt on every start. */
+    source?: "code";
     visibility: SegmentVisibility;
     order: number;
 }
