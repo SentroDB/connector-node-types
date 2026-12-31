@@ -101,13 +101,26 @@ export interface CustomTable {
         id: string;
         label: string;
         segmentId?: string;
+        /** Asked in a dialog before the action runs. */
+        fields?: ActionField[];
     }>;
     recordActions?: Array<{
         id: string;
         label: string;
         segmentId?: string;
+        /** Asked in a dialog before the action runs. */
+        fields?: ActionField[];
     }>;
     segments?: Segment[];
+}
+
+export interface ActionField {
+    name: string;
+    label: string;
+    type: "select" | "text";
+    /** Choices of a "select" field. */
+    options?: Array<{ value: string; label: string }>;
+    required?: boolean;
 }
 
 export type SegmentConditionOperator =
